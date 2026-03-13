@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>咖啡介紹</title>
+<style>
+  /* 基礎重置與背景設定 */
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: #1a1a1a;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    font-family: "PingFang TC", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  }
+
+  /* 卡片主體容器 */
+  .card {
+    background-color: #ffffff;
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    max-width: 800px;
+    width: 90%;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  }
+
+  /* 左側圖片區塊 */
+  .card-image {
+    width: 35%;
+    flex-shrink: 0;
+  }
+
+  .card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  /* 右側內容區塊 */
+  .card-content {
+    width: 65%;
+    padding: 40px;
+    box-sizing: border-box;
+  }
+
+  /* 標題區塊 */
+  .header {
+    display: flex;
+    align-items: baseline;
+    gap: 15px;
+    margin-bottom: 15px;
+  }
+
+  .header h1 {
+    margin: 0;
+    font-size: 28px;
+    color: #000000;
+  }
+
+  .header .subtitle {
+    font-size: 14px;
+    color: #888888;
+  }
+
+  /* 分隔線 */
+  hr {
+    border: 0;
+    border-top: 1px solid #e0e0e0;
+    margin-bottom: 20px;
+  }
+
+  /* 內文段落 */
+  p {
+    line-height: 1.6;
+    font-size: 15px;
+    color: #333333;
+    margin-top: 0;
+    margin-bottom: 20px;
+    text-align: justify;
+  }
+
+  h2 {
+    font-size: 18px;
+    color: #000000;
+    margin-top: 25px;
+    margin-bottom: 15px;
+    font-weight: normal;
+  }
+
+  /* 成分按鈕區塊 */
+  .ingredients {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+  }
+
+  /* 將 span 改為 button，並加入互動樣式 */
+  button.tag {
+    background-color: #4a2e1b;
+    color: #ffffff;
+    padding: 6px 16px;
+    border-radius: 4px;
+    font-size: 14px;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    transition: background-color 0.2s;
+  }
+
+  button.tag:hover {
+    background-color: #6b4429;
+  }
+
+  /* 名詞解釋顯示區塊 */
+  .explanation-box {
+    display: none; /* 預設隱藏 */
+    background-color: #f9f9f9;
+    border-left: 4px solid #4a2e1b;
+    padding: 15px;
+    font-size: 14px;
+    color: #333333;
+    line-height: 1.5;
+    border-radius: 0 4px 4px 0;
+  }
+
+  /* 響應式設計 */
+  @media (max-width: 600px) {
+    .card {
+      flex-direction: column;
+    }
+    .card-image {
+      width: 100%;
+      height: 250px;
+    }
+    .card-content {
+      width: 100%;
+      padding: 20px;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <div class="card">
+    <div class="card-image">
+      <img src="1234.jpg" alt="咖啡豆">
+    </div>
+    <div class="card-content">
+      <div class="header">
+        <h1>咖啡</h1>
+        <span class="subtitle">讓你一天精神飽滿</span>
+      </div>
+      <hr>
+      <p>咖啡（英語：coffee）是採用經過烘焙過程的咖啡豆（咖啡屬植物的種子）所製作沖泡出來的飲料。咖啡是人類社會流行範圍最為廣泛的飲料之一，也是重要經濟作物，其為全球期貨貿易額度第二高（最高為石油）。</p>
+      
+      <h2>起源</h2>
+      <p>咖啡的來源已無從稽考，有諸多傳說。相傳，今天的奧羅莫人的祖先被認為是首個認識到咖啡樹令人振奮的效果[4]，雖然沒有直接的證據指出非洲咖啡的增長或是本地人會用它作為興奮劑，甚至早於17世紀已經知道。</p>
+      
+      <h2>咖啡的主要成分</h2>
+      <div class="ingredients">
+        <button class="tag" onclick="showExplanation('sucrose')">蔗糖</button>
+        <button class="tag" onclick="showExplanation('caffeine')">咖啡因</button>
+        <button class="tag" onclick="showExplanation('chlorogenic')">綠原酸</button>
+      </div>
+      
+      <div id="explanationBox" class="explanation-box"></div>
+    </div>
+  </div>
+
+  <script>
+    // 建立名詞解釋的資料庫
+    const explanations = {
+      sucrose: "蔗糖：咖啡豆中天然存在的醣類。在烘焙過程中會參與梅納反應與焦糖化反應，為咖啡帶來香氣、甜感與深褐色澤。",
+      caffeine: "咖啡因：一種天然的中樞神經興奮劑，能阻斷睡意訊號，達到提神醒腦的效果，同時也是咖啡苦味的來源之一。",
+      chlorogenic: "綠原酸：咖啡中豐富的天然多酚類抗氧化物質。它帶有酸澀味，但在烘焙過程中會大量降解，轉化為其他風味物質。"
+    };
+
+    // 處理點擊事件的函數
+    function showExplanation(key) {
+      const box = document.getElementById('explanationBox');
+      box.innerText = explanations[key]; // 替換文字內容
+      box.style.display = 'block';       // 將區塊顯示出來
+    }
+  </script>
+</body>
+</html>
